@@ -1,0 +1,42 @@
+---
+import { email, phone, dial, type Locale } from '../lib/content';
+import { inquiryFields, inquiryLink } from '../lib/inquiry';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const fields = inquiryFields(lang);
+---
+<section class="catering" id="catering" aria-labelledby="catering-heading">
+  <div class="section-wrap catering-grid">
+    <div class="reveal">
+      <h2 id="catering-heading">{es ? <>Tu Gente.<br />Nuestros<br /><span>Tacos.</span></> : <>Your People.<br />Our Tacos.<br /><span>Good Times.</span></>}</h2>
+      <p class="catering-pitch">{t('We cater weekday corporate lunches and private events. Tell us where to bring the tacos and how many people you’re feeding.', 'Llevamos los tacos a tu almuerzo de empresa entre semana o a tu evento privado. Cuéntanos dónde será y para cuántas personas.')}</p>
+    </div>
+    <div class="catering-copy reveal" data-direction="right">
+      <h3>{t('Let’s Talk Catering', 'Cuéntanos De Tu Evento')}</h3>
+      <form class="event-form" data-email={email} hidden>
+        <label class="field-wide">{fields.type}
+          <select name="type" required>
+            <option value="">{t('Choose an event', 'Elige un evento')}</option>
+            <option>{t('Weekday corporate lunch', 'Almuerzo de empresa entre semana')}</option>
+            <option>{t('Private event', 'Evento privado')}</option>
+            <option>{t('Other gathering', 'Otra reunión')}</option>
+          </select>
+        </label>
+        <label>{fields.date}<input name="date" type="date" required /></label>
+        <label>{fields.guests}<input name="guests" type="number" inputmode="numeric" min="1" step="1" required /></label>
+        <label class="field-wide">{fields.place}
+          <input name="place" type="text" required maxlength="150" pattern=".*\S.*" placeholder={t('Venue or city', 'Salón o ciudad')} />
+        </label>
+        <div class="field-wide">
+          <button class="button-paper" type="submit" aria-describedby="email-note">{t('Open Email Draft', 'Preparar Correo')} <span aria-hidden="true">↗</span></button>
+          <p id="email-note">{t('Review and send your request in your email app.', 'Revisa y envía la solicitud en tu aplicación de correo.')}</p>
+        </div>
+      </form>
+      <a class="button button-paper catering-email" href={inquiryLink(email, lang)}>{t('Email Your Event Details', 'Enviar Detalles Por Correo')}</a>
+      <a class="catering-phone" href={dial}>{t('Or Call', 'O Llámanos Al')} {phone}</a>
+    </div>
+  </div>
+</section>

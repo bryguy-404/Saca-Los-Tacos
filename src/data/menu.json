@@ -1,0 +1,76 @@
+{
+  "items": [
+    {
+      "group": "classics",
+      "name": { "en": "Street Tacos", "es": "Tacos Callejeros" },
+      "description": {
+        "en": "Pick your favorite. Asada, al pastor, birria, chorizo or pollo adobado.",
+        "es": "Pídelos a tu gusto. Hay de asada, al pastor, de birria, de chorizo o de pollo adobado."
+      }
+    },
+    {
+      "group": "classics",
+      "name": { "en": "Pollo Adobado Tacos", "es": "Tacos De Pollo Adobado" },
+      "description": {
+        "en": "Adobo-marinated chicken with grilled onions, fresh cilantro and salsa.",
+        "es": "Pollo adobado con cebolla asada, cilantro fresco y salsa."
+      }
+    },
+    {
+      "group": "classics",
+      "name": { "en": "Burritos", "es": "Burritos" },
+      "description": {
+        "en": "Ask the crew which fillings are on the griddle today.",
+        "es": "Pregúntanos de qué los tenemos hoy."
+      }
+    },
+    {
+      "group": "birria",
+      "name": { "en": "Quesabirrias", "es": "Quesabirrias" },
+      "description": {
+        "en": "Crispy red tortillas, melted cheese and birria. Don’t skip the dip in consomé.",
+        "es": "Tortillas doraditas, queso derretido y birria. ¡A remojarlas en el consomé!"
+      }
+    },
+    {
+      "group": "birria",
+      "name": { "en": "Mega Quesabirria", "es": "Mega Quesabirria" },
+      "description": {
+        "en": "Our bigger, cheesier take on the quesabirria.",
+        "es": "Nuestra quesabirria en grande, con más queso."
+      }
+    },
+    {
+      "group": "birria",
+      "name": { "en": "Birria Loaded Fries", "es": "Papas Con Birria" },
+      "description": {
+        "en": "A pile of fries loaded with birria, SLT style.",
+        "es": "Papas fritas bien servidas con birria al estilo SLT."
+      }
+    },
+    {
+      "group": "birria",
+      "name": { "en": "Birria Nachos", "es": "Nachos Con Birria" },
+      "description": {
+        "en": "Crunchy tortilla chips topped with birria.",
+        "es": "Totopos crujientes cubiertos de birria."
+      }
+    },
+    {
+      "group": "birria",
+      "name": { "en": "Birria Grilled Cheese", "es": "Sándwich De Queso Con Birria" },
+      "description": {
+        "en": "Melted cheese and birria on toasted bread, ready for the consomé.",
+        "es": "Pan tostado con queso derretido y birria, listo para el consomé."
+      }
+    },
+    {
+      "group": "drinks",
+      "name": { "en": "Aguas Frescas", "es": "Aguas Frescas" },
+      "description": {
+        "en": "Flavors change. Look for horchata, strawberry milk, jamaica, guava and Dragon Passion.",
+        "es": "Los sabores cambian. Pregunta por horchata, fresa con leche, jamaica, guayaba y Dragon Passion."
+      }
+    }
+  ]
+}

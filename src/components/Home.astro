@@ -1,0 +1,191 @@
+---
+import '../styles/global.css';
+import '../styles/hero-motion.css';
+import '../styles/homepage.css';
+import { service, menu, dial, phone, directions, facebook, email, type Locale } from '../lib/content';
+import { timeLabel, dateLabel, money } from '../lib/schedule';
+import Catering from './Catering.astro';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const t = (en: string, spanish: string) => es ? spanish : en;
+const address = [service.street, service.cityState].join(' · ');
+const description = t(
+  'Find Saca Los Tacos in Goshen, Indiana. Browse street tacos, Cali-style birria and aguas frescas, check service hours or ask about catering.',
+  'Encuentra a Saca Los Tacos en Goshen, Indiana. Consulta el menú de tacos, birria estilo California y aguas frescas, los horarios y el servicio para eventos.'
+);
+const cravings = [
+  { src: 'griddle.jpg', width: 1840, height: 2048, caption: t('Quesabirrias On The Griddle', 'Quesabirrias Al Comal'), alt: t('Golden quesabirrias with melted cheese, onion and cilantro on the griddle', 'Quesabirrias doradas con queso derretido, cebolla y cilantro en el comal') },
+  { src: 'pollo-tacos.jpg', width: 1536, height: 2048, caption: t('Pollo Adobado Tacos', 'Tacos De Pollo Adobado'), alt: t('Pollo adobado tacos with onions, cilantro and lime', 'Tacos de pollo adobado con cebolla, cilantro y limón') },
+  { src: 'agua-fresca.webp', width: 1050, height: 1400, caption: t('Something Good To Sip', 'Agua Fresca Bien Fría'), alt: t('A chilled agua fresca with a seasoned rim', 'Un vaso de agua fresca con el borde escarchado') }
+];
+const groups = [
+  ['all', t('All', 'Todo')], ['classics', t('Tacos & More', 'Tacos y más')],
+  ['birria', 'Birria'], ['drinks', t('Drinks', 'Bebidas')]
+].filter(([key]) => key === 'all' || menu.some(item => item.group === key));
+const missingPrices = menu.some(item => item.price == null);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5ce63" />
+    <meta property="og:title" content="Hoy se come Saca Los Tacos" />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={t('en_US', 'es_MX')} />
+    <meta property="og:type" content="website" />
+    <link rel="alternate" hreflang="en" href="/" />
+    <link rel="alternate" hreflang="es" href="/es/" />
+    <link rel="icon" href="/images/logo.jpg" />
+    <link rel="preload" href="/fonts/bowlby-one-sc.ttf" as="font" type="font/ttf" crossorigin />
+    <title>Saca Los Tacos | {t('Mexican Street Food In Goshen', 'Antojitos Mexicanos En Goshen')}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t('Skip To Content', 'Ir al contenido')}</a>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label={t('Saca Los Tacos home', 'Inicio de Saca Los Tacos')}>
+        <img src="/images/logo.jpg" alt="" width="72" height="72" />
+        <span>Saca Los Tacos<small>Goshen, Indiana</small></span>
+      </a>
+      <div class="languages" role="group" aria-label={t('Language', 'Idioma')}>
+        {es ? <a lang="en" hreflang="en" href="/">English</a> : <span lang="en" aria-current="page">English</span>}
+        <i aria-hidden="true">/</i>
+        {es ? <span lang="es" aria-current="page">Español</span> : <a lang="es" hreflang="es" href="/es/">Español</a>}
+      </div>
+      <button class="nav-toggle" type="button" aria-label={t('Navigation menu', 'Menú de navegación')} aria-expanded="false" aria-controls="navigation"><span>{t('Menu', 'Menú')}</span><span class="menu-icon" aria-hidden="true"></span></button>
+      <nav id="navigation" aria-label={t('Main navigation', 'Navegación principal')}>
+        <a href="#food">{t('The Good Stuff', 'La Birria')}</a>
+        <a href="#menu">{t('Our Menu', 'Menú')}</a>
+        <a href="#catering">{t('Catering', 'Eventos')}</a>
+        <a class="button button-small" href="#visit">{t('Find Us', 'Ubicación')}</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-heading" lang="es" aria-label="Hoy se come Saca Los Tacos">
+              <span class="hero-title-line hero-opening"><span class="hero-word">Hoy se come</span></span>
+              <span class="hero-title-line hero-energy"><span class="hero-word">Saca Los</span></span>
+              <span class="hero-title-line hero-energy hero-tacos"><span class="hero-word">Tacos</span><svg class="sizzle" aria-hidden="true" viewBox="0 0 60 76" fill="currentColor"><path d="M5 31 15 1 25 4 12 34ZM20 39 48 12 54 20 24 44ZM23 53 58 45 59 56 24 59Z"/></svg></span>
+            </h1>
+            <p lang="en">It’s a Saca Los Tacos kind of day.</p>
+            <div class="hero-actions">
+              <a class="button" href="#menu">{t('Explore The Menu', 'Ver El Menú')}</a>
+              <a class="hero-visit" href="#visit">{t('Hours & Location', 'Horario y Ubicación')}</a>
+            </div>
+          </div>
+          <div class="hero-stage" role="group" aria-roledescription={t('carousel', 'carrusel')} aria-label={t('A taste of Saca Los Tacos', 'Una probadita de Saca Los Tacos')}>
+            <div class="deck-drift"><div class="deck-tilt">
+              <div class="hero-stack" id="hero-stack">
+                {cravings.map((food, index) => <figure class="hero-photo" data-slot={index} data-food={index} aria-hidden={index > 0 ? 'true' : undefined}>
+                  <img src={`/images/${food.src}`} alt={food.alt} width={food.width} height={food.height} fetchpriority={index === 0 ? 'high' : 'low'} decoding="async" />
+                  <figcaption class="photo-caption"><span>{food.caption}</span></figcaption>
+                </figure>)}
+                <div class="hero-sticker" aria-hidden="true"><span>{es ? <>¡Saca Los<br />Tacos!</> : <>Bust Them<br />Out Then!</>}</span></div>
+              </div>
+            </div></div>
+            <div class="deck-toolbar" hidden>
+              <div class="deck-meta">
+                <span class="deck-count" aria-hidden="true"><span data-deck-current>01</span><span class="count-rule"><span class="count-fill"></span></span>03</span>
+                <button class="deck-autoplay" type="button" aria-label={t("Pause photo slideshow", "Pausar presentación de fotos")} hidden>
+                  <svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+                  <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m8 5 11 7-11 7V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+              <button class="deck-next" type="button" aria-controls="hero-stack">{t('Next Craving', 'Otro Antojo')}<svg aria-hidden="true" viewBox="0 0 28 28" fill="none"><path d="M4 8h4c6 0 6 12 12 12h4m-5-5 5 5-5 5M4 20h4c2 0 3.5-1.5 5-4m3-4c1.2-2.2 2.2-4 4-4h4m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <p class="sr-only deck-status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <a class="hero-pin" href={directions} target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+            {address}
+          </a>
+          <a class="hero-scroll" href="#food">{t('Scroll For Tacos', 'Más Antojos')}<svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 3v17m-6-6 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="hero-hours" href={facebook} target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+            <span>{t('Today’s Hours On Facebook', 'Horario De Hoy En Facebook')}</span>
+          </a>
+        </div>
+      </section>
+      <div class="checker" aria-hidden="true"></div>
+      <section class="birria section-wrap" id="food" aria-labelledby="birria-heading">
+        <div class="birria-photo reveal" data-direction="left">
+          <img src="/images/grilled-cheese.webp" alt={t('A birria grilled cheese dipping into a cup of consomé', 'Sándwich de queso y birria en un vaso de consomé')} width="1100" height="826" loading="lazy" />
+          <span class="photo-tab">{t('Made For The Dip', 'Al Consomé')}</span>
+        </div>
+        <div class="birria-copy reveal" data-direction="right">
+          <h2 id="birria-heading">{es ? <>Aquí La<br /><span>Birria</span><br />Manda.</> : <>A Serious<br /><span>Birria</span><br />Situation.</>}</h2>
+          <p>{t('Birria. Melty cheese. A cup of consomé. From crispy quesabirrias to grilled cheese, there’s more than one way to get your dip on.', 'Birria, queso derretido y un vasito de consomé. Desde las quesabirrias doraditas hasta el sándwich de queso, aquí todo se remoja.')}</p>
+          <p class="food-trio">{t('Crunch. Dip. Repeat.', 'Remoja. Muerde. Repite.')}</p>
+          <a class="text-link" href="#menu">{t('Meet Your Next Craving', 'Encuentra Tu Próximo Antojo')}</a>
+        </div>
+      </section>
+      <section class="menu-section" id="menu" aria-labelledby="menu-heading">
+        <div class="section-wrap menu-intro reveal">
+          <h2 id="menu-heading">{es ? <>Ven Con Hambre.<br /><span>Sal Feliz.</span></> : <>Come Hungry.<br /><span>Leave Happy.</span></>}</h2>
+          <p>{t('Cali-style birria, street tacos and a cold agua fresca to wash it all down.', 'Birria estilo California, tacos y un agua fresca bien fría para acompañar.')}</p>
+        </div>
+        <div class="section-wrap menu-layout">
+          <div class="menu-board reveal" data-direction="left">
+            <div class="special" hidden><strong></strong><div><span></span><b></b></div></div>
+            <div class="menu-filters" role="group" aria-label={t('Filter the menu', 'Filtrar el menú')} hidden>
+              {groups.map(([id, label]) => <button type="button" data-filter={id} aria-controls="menu-items" aria-pressed={id === 'all' ? 'true' : 'false'}>{label}</button>)}
+            </div>
+            <div class="menu-items" id="menu-items">
+              {menu.map(item => <article class="menu-item" data-group={item.group}>
+                <h3>{item.name[lang]}{item.price != null && <span class="menu-price">{money(item.price)}</span>}</h3>
+                <p>{item.description[lang]}</p>
+              </article>)}
+            </div>
+            <p class="menu-status sr-only" aria-live="polite"></p>
+            <p class="menu-note">{t('What’s on the griddle changes from day to day.', 'Lo que tenemos en el comal cambia cada día.')}</p>
+            {missingPrices ? <a class="text-link" href={dial}>{t('Call For Today’s Prices', 'Llámanos Para Consultar Precios')}</a> :
+              <a class="text-link" href={facebook} target="_blank" rel="noopener noreferrer">{t('Today’s Updates On Facebook', 'Novedades De Hoy En Facebook')}</a>}
+          </div>
+          <div class="menu-photos reveal" data-direction="right">
+            <figure class="taco-photo"><img src="/images/pollo-tacos.jpg" alt={cravings[1].alt} width="1536" height="2048" loading="lazy" /><figcaption>{t('Always A Good Taco Idea.', 'Siempre Es Buen Día Para Tacos.')}</figcaption></figure>
+            <figure class="drink-photo"><img src="/images/agua-fresca.webp" alt={cravings[2].alt} width="1050" height="1400" loading="lazy" /><figcaption>{t('And Something To Sip.', 'Y Algo Para Tomar.')}</figcaption></figure>
+          </div>
+        </div>
+      </section>
+      <Catering lang={lang} />
+      <section class="visit section-wrap" id="visit" aria-labelledby="visit-heading" data-shifts={JSON.stringify(service.shifts)}>
+        <div class="visit-title reveal">
+          <h2 id="visit-heading">{t('Find The Trailer.', 'Aquí Estamos.')}</h2>
+          <div class="address-row">
+            <address>{service.street}<br />{service.cityState} {service.zip}</address>
+            <a class="button" href={directions} target="_blank" rel="noopener noreferrer">{t('Get Directions', 'Cómo Llegar')}</a>
+          </div>
+        </div>
+        <div class="visit-details reveal" data-direction="right">
+          <div class="visit-row">
+            <h3>{t('Service Hours', 'Horario De Servicio')}</h3>
+            <div class="service-times" aria-live="polite" aria-atomic="true">
+              {service.shifts.map(s => <p>{dateLabel(s.date, lang)} · {s.date.slice(0,4)} · {s.soldOut ? t('Sold out','Agotado') : timeLabel(s.opens, lang) + ' – ' + timeLabel(s.closes, lang)}</p>)}
+            </div>
+            <p class="hours-note">{t('Our hours change each week. Check the latest post or give us a call before heading over.', 'El horario cambia cada semana. Revisa la última publicación o llámanos antes de venir.')}</p>
+            <a class="text-link" href={facebook} target="_blank" rel="noopener noreferrer">{t('Check Hours On Facebook', 'Ver Horario En Facebook')}</a>
+          </div>
+          <div class="contact-row"><a href={dial}>{phone}</a><a href={'mailto:' + email}>{t('Email The SLT Familia', 'Escríbele A La Familia SLT')}</a></div>
+        </div>
+      </section>
+    </main>
+    <div class="checker" aria-hidden="true"></div>
+    <footer>
+      <a class="footer-brand" href="#">Saca Los Tacos</a>
+      <span>Goshen, Indiana · {t('Est. 2020', 'Desde 2020')}</span>
+      <a href={facebook} target="_blank" rel="noopener noreferrer">{t('Find Us On Facebook', 'Síguenos En Facebook')}</a>
+      <small>{t('Homepage Concept · Prepared For Saca Los Tacos', 'Propuesta De Página · Para Saca Los Tacos')}</small>
+    </footer>
+    <script>
+      import '../scripts/homepage';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.env*
+*.tar.gz
+.wrangler/
+.dev.vars*
+/saca-los-tacos-cloudflare*.zip
+/review/
+
+# Local tools and project notes
+/.impeccable/
+/.openai/
+/.codex/
+/AGENTS.md
+/DEPLOYMENT.md
+/DESIGN.md
+/PRODUCT.md
+/REVIEW.md
+/SOURCES.md
+/README.local.md

@@ -1,0 +1,89 @@
+i18n:
+  default: en
+  locales:
+    - { code: en, label: English }
+    - { code: es, label: Español }
+
+content:
+  - name: service
+    label: Trailer & hours
+    type: file
+    path: src/data/service.json
+    i18n:
+      scheme: fields
+    fields:
+      - name: shifts
+        label: Service dates
+        description: One entry per day in Goshen time. Past dates drop off the site automatically.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{date} · {opens} – {closes}'
+        fields:
+          - name: date
+            label: Service date
+            type: date
+            required: true
+            options: { format: yyyy-MM-dd }
+          - name: soldOut
+            label: Sold out for this date
+            type: boolean
+            default: false
+          - name: opens
+            label: Opening time
+            type: string
+            required: true
+            description: '24-hour time. For 5 PM enter 17:00.'
+            pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+          - name: closes
+            label: Closing time
+            type: string
+            required: true
+            description: '24-hour time. For 9 PM enter 21:00.'
+            pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+          - name: special
+            label: Special for this date
+            type: string
+            localized: true
+            description: Add English and Spanish wording, or leave both empty.
+          - name: specialPrice
+            label: Special price in US dollars
+            type: number
+            options: { min: 0 }
+      - { name: street, label: Street address, type: string, required: true }
+      - { name: cityState, label: City and state, type: string, required: true }
+      - { name: zip, label: ZIP code, type: string, required: true, pattern: '^\d{5}$' }
+
+  - name: menu
+    label: Menu & prices
+    type: file
+    path: src/data/menu.json
+    i18n:
+      scheme: fields
+    fields:
+      - name: items
+        type: object
+        label: Menu items
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - { name: name, label: Dish name, type: string, localized: true, required: true }
+          - { name: description, label: Description, type: text, localized: true, required: true }
+          - name: price
+            label: Price in US dollars
+            type: number
+            description: One price for both languages. Leave blank if unconfirmed.
+            options: { min: 0 }
+          - name: group
+            label: Menu category
+            type: select
+            required: true
+            options:
+              values:
+                - { value: classics, label: Tacos & More }
+                - { value: birria, label: Birria }
+                - { value: drinks, label: Drinks }

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Saca Los Tacos · Local Preview</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,system-ui,sans-serif;color:#201a19;background:#292322}
+    body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+    header{display:flex;align-items:center;gap:12px;padding:8px 18px;color:#fff5dd;background:#1a1716;min-width:0}
+    header strong{margin-right:auto;font-size:14px}button,input{font:inherit;color:inherit}
+    button{min-height:44px;padding:8px 14px;border:1px solid currentColor;cursor:pointer;border-radius:6px;background:transparent;font-size:14px;font-weight:650}
+    button:hover{box-shadow:inset 0 0 0 1px currentColor}button:focus-visible,input:focus-visible{outline:3px solid #5092e8;outline-offset:2px}
+    #edit{color:#241313;background:#f5ce63;border-color:#f5ce63}
+    #frame{height:100%;width:100%;border:none;margin:auto;display:block;background:#f5ce63}
+    #frame.phone{width:min(100%,390px);height:min(100%,844px)}
+    dialog{border:0;width:min(440px,calc(100% - 20px));padding:22px 24px;background:#fffbf1;color:#221a18;border-radius:12px}
+    dialog::backdrop{background:#120e0c99}h1{font-size:24px;letter-spacing:-1px;margin:0}p{font-size:14px;margin:6px 0 16px}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:15px}
+    label{font-weight:600;font-size:14px}input:not([type=checkbox]){width:100%;min-width:0;background:white;border-radius:6px;border:1px solid #968e85;font-size:16px;font-weight:400;padding:9px 10px;min-height:44px;margin-top:5px}
+    .wide{grid-column:1/-1}.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+    input[type=checkbox]{width:23px;height:23px;accent-color:#7b1729;margin:0}
+    .primary{color:white;background:#7b1729;border-color:#7b1729}
+    #example{color:#7b1729;border-color:#7b1729}#close{border:none;font-size:24px;line-height:1}
+    #error{color:#7b1729;margin:0}#error:empty{display:none}#status{color:#f5ce63;font-size:13px}
+    @media(max-width:600px){header{padding:5px 10px;gap:8px}header strong{font-size:12px}#phone{display:none}dialog{padding:14px 17px}form{gap:10px}#status{font-size:12px}#edit{padding-inline:10px}}
+    @media(max-height:760px){dialog{padding:10px 16px}form{gap:7px 12px;margin-top:10px}dialog p{margin:2px 0 10px}input:not([type=checkbox]){margin-top:2px}}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Local preview</strong>
+    <span id="status" role="status"></span>
+    <button id="phone" aria-pressed="false">Phone view</button>
+    <button id="edit">Owner demo</button>
+  </header>
+  <iframe id="frame" title="Saca Los Tacos"></iframe>
+  <dialog aria-labelledby="editor-title">
+    <div class="row"><h1 id="editor-title">Update the trailer</h1><button id="close" aria-label="Close demo">×</button></div>
+    <p>Try an update in both languages. It stays in this preview until you reset or reload. Nothing is published.</p>
+    <button type="button" id="example">Load Thursday example</button>
+    <form id="editor">
+      <label class="wide">Service date<input type="date" name="date" required></label>
+      <label>Opens<input type="time" name="opens" required></label>
+      <label>Closes<input type="time" name="closes" required></label>
+      <label class="wide check"><input type="checkbox" name="soldOut">Sold out for this date</label>
+      <label class="wide">Special in English<input name="en" type="text" maxlength="95"></label>
+      <label class="wide" lang="es">Especial en español<input name="es" type="text" maxlength="95"></label>
+      <label class="wide">Special price ($)<input name="price" type="number" min="0" step=".01" inputmode="decimal" placeholder="Optional"></label>
+      <p id="error" role="alert" class="wide"></p>
+      <div class="wide row"><button type="button" id="reset-demo">Reset</button><button class="primary">Preview changes</button></div>
+    </form>
+  </dialog>
+  <script>
+    const data = /* BUILD_DATA */;
+    const byId = id => document.getElementById(id);
+    const frame = byId('frame');
+    const modal = document.querySelector('dialog');
+    const form = byId('editor');
+    const fields = form.elements;
+    let lang = 'en';
+    let demo = null;
+    const now = new Date();
+    const clock = new Intl.DateTimeFormat('en-CA', {timeZone:'America/Indiana/Indianapolis', year:'numeric',month:'2-digit',day:'2-digit'});
+    const parts = Object.fromEntries(clock.formatToParts(now).map(p => [p.type,p.value]));
+    const today = [parts.year,parts.month,parts.day].join('-');
+    fields.date.min = fields.date.value = today;
+
+    function showSection(hash) {
+      const doc = frame.contentDocument;
+      const target = hash && doc.getElementById(hash.slice(1));
+      if (target) {
+        target.querySelectorAll('.will-reveal').forEach(el => el.classList.remove('will-reveal'));
+        target.scrollIntoView({behavior:'instant'});
+      } else frame.contentWindow.scrollTo({top:0,behavior:'instant'});
+    }
+    function render(hash = '', filter = '') {
+      let html = data[lang];
+      if (demo) {
+        const shifts = JSON.stringify([demo]).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+        html = html.replace(/data-shifts="[^"]*"/, () => 'data-shifts="' + shifts + '"');
+      }
+      for (const [path,url] of Object.entries(data.assets)) html = html.replaceAll(path, url);
+      frame.onload = () => {
+        const doc = frame.contentDocument;
+        if (filter) Array.from(doc.querySelectorAll('[data-filter]')).find(b=>b.dataset.filter === filter)?.click();
+        doc.addEventListener('click', e => {
+          const link = e.target.closest('a');
+          if (!link) return;
+          const path = link.getAttribute('href') || '';
+          if (link.closest('.languages')) {
+            e.preventDefault();
+            lang = link.hreflang;
+            const url = new URL(path, 'https://preview.invalid');
+            render(url.hash, url.searchParams.get('filter'));
+          } else if (path.startsWith('#')) {
+            e.preventDefault();
+            showSection(path);
+          }
+        });
+        showSection(hash);
+      };
+      frame.srcdoc = html;
+      byId('status').textContent = demo ? 'Demo active' : '';
+    }
+
+    byId('phone').onclick = event => {
+      const small = frame.classList.toggle('phone');
+      event.currentTarget.setAttribute('aria-pressed', String(small));
+      event.currentTarget.textContent = small ? 'Full size' : 'Phone view';
+    };
+    byId('edit').onclick = () => {
+      byId('error').textContent = '';
+      modal.showModal();
+    };
+    byId('close').onclick = () => modal.close();
+    byId('example').onclick = () => {
+      // Rehearse the Dec 10 offer on the next Thursday, in this file only.
+      const day = new Date(today + 'T12:00:00Z');
+      day.setUTCDate(day.getUTCDate() + ((4 - day.getUTCDay() + 7) % 7 || 7));
+      fields.date.value = day.toISOString().slice(0,10);
+      fields.opens.value = '17:00';
+      fields.closes.value = '21:00';
+      fields.soldOut.checked = false;
+      fields.en.value = 'Half torta';
+      fields.es.value = 'Media torta';
+      fields.price.value = '7.50';
+      byId('error').textContent = '';
+    };
+    byId('reset-demo').onclick = () => {
+      demo = null;
+      form.reset();
+      fields.date.value = today;
+      modal.close();
+      render();
+    };
+    form.onsubmit = event => {
+      event.preventDefault();
+      const values = Object.fromEntries(new FormData(form));
+      const en = values.en.trim(), es = values.es.trim();
+      const fail = message => byId('error').textContent = message;
+      if (values.opens >= values.closes) return fail('Closing time must be after opening time.');
+      if ((en || es || values.price) && !(en && es)) return fail('Enter the special in both languages or clear its name and price.');
+      demo = { date: values.date, opens: values.opens, closes: values.closes,
+        soldOut: fields.soldOut.checked, special: { en, es }, specialPrice: values.price ? Number(values.price) : null };
+      modal.close();
+      render(en && !demo.soldOut ? '#menu' : '#visit');
+    };
+    window.addEventListener('DOMContentLoaded', () => render(), {once:true});
+  </script>
+</body>
+</html>

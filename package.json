@@ -1,0 +1,22 @@
+{
+  "name": "saca-los-tacos-homepage",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "prepackage:cloudflare": "npm run build",
+    "package:cloudflare": "node scripts/package-cloudflare.mjs",
+    "prereview": "npm run build",
+    "review": "node scripts/build-review.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.4.14"
+  },
+  "devDependencies": {
+    "node": "^24.24.0"
+  }
+}
