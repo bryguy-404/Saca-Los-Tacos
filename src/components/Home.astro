@@ -21,12 +21,18 @@ const description = t(
 const photos = photoSettings.parse(photoData);
 const cravings = photos.slideshow.map(photo => localizePhoto(photo, lang));
 const feature = localizePhoto(photos.feature[0], lang);
-const menuPhotos = photos.menu.map(photo => localizePhoto(photo, lang));
 const groups = [
   ['all', t('All', 'Todo')], ['classics', t('Tacos & More', 'Tacos y más')],
   ['birria', 'Birria'], ['drinks', t('Drinks', 'Bebidas')]
 ].filter(([key]) => key === 'all' || menu.some(item => item.group === key));
 const missingPrices = menu.some(item => item.price == null);
+const groupLabel = Object.fromEntries(groups);
+// Dishes without a photo become solid color cards that rotate through the brand colors.
+const colors = ['maize', 'chile', 'paper', 'leaf'];
+let colorCards = 0;
+const cards = menu.map(item => ({ ...item, color: item.photo ? '' : colors[colorCards++ % colors.length] }));
+// On the four-column desktop grid the closing card fills the rest of the last row.
+const ctaSpan = 4 - (menu.length + 1) % 4;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -132,33 +138,38 @@ const missingPrices = menu.some(item => item.price == null);
       <section class="menu-section" id="menu" aria-labelledby="menu-heading">
         <div class="section-wrap menu-intro reveal">
           <h2 id="menu-heading">{es ? <>Ven Con Hambre.<br /><span>Sal Feliz.</span></> : <>Come Hungry.<br /><span>Leave Happy.</span></>}</h2>
-          <p>{t('Cali-style birria, street tacos and a cold agua fresca to wash it all down.', 'Birria estilo California, tacos y un agua fresca bien fría para acompañar.')}</p>
-        </div>
-        <div class="section-wrap menu-layout">
-          <div class="menu-board reveal" data-direction="left">
-            <div class="special" hidden><strong></strong><div><span></span><b></b></div></div>
+          <div class="menu-lead">
+            <p>{t('Cali-style birria, street tacos and a cold agua fresca to wash it all down.', 'Birria estilo California, tacos y un agua fresca bien fría para acompañar.')}</p>
             <div class="menu-filters" role="group" aria-label={t('Filter the menu', 'Filtrar el menú')} hidden>
               {groups.map(([id, label]) => <button type="button" data-filter={id} aria-controls="menu-items" aria-pressed={id === 'all' ? 'true' : 'false'}>{label}</button>)}
             </div>
-            <div class="menu-items" id="menu-items">
-              {menu.map(item => <article class="menu-item" data-group={item.group}>
-                <h3>{item.name[lang]}{item.price != null && <span class="menu-price">{money(item.price)}</span>}</h3>
-                <p>{item.description[lang]}</p>
-              </article>)}
+          </div>
+        </div>
+        <div class="section-wrap menu-board reveal">
+          <div class="special" hidden><strong></strong><div><span></span><b></b></div></div>
+          <div class="menu-items" id="menu-items" style={`--cta-span:${ctaSpan}`}>
+            {cards.map((item, index) => <article class:list={['menu-item', item.photo ? 'photo-card' : 'color-card ' + item.color]} data-group={item.group}>
+              <div class="card-frame">
+                <p class="card-top"><i aria-hidden="true">{String(index + 1).padStart(2, '0')}</i><span>{groupLabel[item.group]}</span>{item.price != null && <b class="menu-price">{money(item.price)}</b>}</p>
+                {item.photo && <div class={'card-photo focus-' + item.photoFocus}>
+                  <FoodPhoto photo={{ image: item.photo, alt: item.name[lang] }} sizes="(max-width: 580px) 90vw, (max-width: 800px) 45vw, (max-width: 1050px) 30vw, 280px" />
+                </div>}
+                <div class="card-text">
+                  <h3>{item.name[lang]}</h3>
+                  <p>{item.description[lang]}</p>
+                </div>
+              </div>
+            </article>)}
+            <p class="menu-card menu-slogan" aria-hidden="true"><span class="card-frame">{es ? <>Remoja.<br />Muerde.<br />Repite.</> : <>Crunch.<br />Dip.<br />Repeat.</>}</span></p>
+            <div class="menu-card menu-cta">
+              <div class="card-frame">
+                <p class="menu-note">{t('What’s on the griddle changes from day to day.', 'Lo que tenemos en el comal cambia cada día.')}</p>
+                {missingPrices ? <a class="button" href={dial}>{t('Call For Today’s Prices', 'Llámanos Para Consultar Precios')}</a> :
+                  <a class="button" href={facebook} target="_blank" rel="noopener noreferrer">{t('Today’s Updates On Facebook', 'Novedades De Hoy En Facebook')}</a>}
+              </div>
             </div>
-            <p class="menu-status sr-only" aria-live="polite"></p>
-            <p class="menu-note">{t('What’s on the griddle changes from day to day.', 'Lo que tenemos en el comal cambia cada día.')}</p>
-            {missingPrices ? <a class="text-link" href={dial}>{t('Call For Today’s Prices', 'Llámanos Para Consultar Precios')}</a> :
-              <a class="text-link" href={facebook} target="_blank" rel="noopener noreferrer">{t('Today’s Updates On Facebook', 'Novedades De Hoy En Facebook')}</a>}
           </div>
-          <div class="menu-photos reveal" data-direction="right">
-            {menuPhotos.map((photo, index) => (
-              <figure class={index === 0 ? 'taco-photo' : 'drink-photo'}>
-                <FoodPhoto photo={photo} sizes={index === 0 ? '(max-width: 800px) 52vw, 38vw' : '(max-width: 800px) 38vw, 20vw'} />
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <p class="menu-status sr-only" aria-live="polite"></p>
         </div>
       </section>
       <Catering lang={lang} />

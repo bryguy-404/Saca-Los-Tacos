@@ -2,19 +2,20 @@ import { z } from 'astro/zod';
 
 const caption = z.string().trim().min(1).max(36);
 const description = z.string().trim().min(1).max(180);
+// Only files inside the food library, in formats the image pipeline accepts.
+export const photoPath = z.string().regex(/^\/photos\/(?:[^/\\.][^/\\]*\/)*[^/\\]+\.(?:jpe?g|png|webp)$/i);
 const foodPhoto = z.object({
-  image: z.string().regex(/^\/photos\/(?:[^/\\.][^/\\]*\/)*[^/\\]+\.(?:jpe?g|png|webp)$/i),
+  image: photoPath,
   captionEn: caption,
   captionEs: caption,
   altEn: description,
   altEs: description,
 });
 
-// These counts match the three animated cards, the feature and the two menu frames.
+// These counts match the three animated cards and the feature. Menu card photos live with each dish.
 export const photoSettings = z.object({
   slideshow: z.array(foodPhoto).length(3),
   feature: z.array(foodPhoto).length(1),
-  menu: z.array(foodPhoto).length(2),
 });
 
 export function localizePhoto(photo: z.infer<typeof foodPhoto>, lang: 'en' | 'es') {

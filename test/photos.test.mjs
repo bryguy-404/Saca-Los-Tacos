@@ -25,11 +25,11 @@ test('replacing a slideshow photo leaves other uses of the original photo alone'
   const data = photoSettings.parse(updated);
   assert.equal(localizePhoto(data.slideshow[1], 'es').caption, 'Un taco nuevo');
   assert.equal(localizePhoto(data.slideshow[1], 'en').image, '/photos/phone-shot.JPEG');
-  assert.deepEqual(data.menu, photos.menu);
+  assert.deepEqual(data.feature, photos.feature);
 });
 
 test('reject missing slots, incomplete text, unsafe paths and unsupported photo types', () => {
-  for (const group of ['slideshow', 'feature', 'menu']) {
+  for (const group of ['slideshow', 'feature']) {
     const changed = structuredClone(photos);
     changed[group].pop();
     assert.equal(photoSettings.safeParse(changed).success, false);

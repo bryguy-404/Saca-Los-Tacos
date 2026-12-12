@@ -1,10 +1,9 @@
 import { z } from 'astro/zod';
-import { menuPrice, serviceShift } from './editor';
+import { menuItems, serviceShift } from './editor';
 import menuData from '../data/menu.json';
 import serviceData from '../data/service.json';
 
 const text = z.string().trim().min(1);
-const pair = z.object({ en: text, es: text });
 
 export const service = z.object({
   street: text, cityState: text, zip: z.string().regex(/^\d{5}$/),
@@ -14,12 +13,7 @@ export const service = z.object({
   ),
 }).parse(serviceData);
 
-export const { items: menu } = z.object({
-  items: z.array(z.object({
-    group: z.enum(['classics', 'birria', 'drinks']),
-    name: pair, description: pair, price: menuPrice,
-  })).min(1),
-}).parse(menuData);
+export const { items: menu } = menuItems.parse(menuData);
 
 export type Locale = 'en' | 'es';
 export type Shift = z.infer<typeof serviceShift>;

@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { photoPath } from './photos.ts';
 
 // Prices typed on a phone may include a dollar sign. Preserve existing numeric entries.
 export const menuPrice = z.preprocess(value => {
@@ -40,3 +41,18 @@ export const serviceShift = z.object({
     }
     return { ...shift, opens, closes };
   }).refine(s => s.opens < s.closes, 'Closing must be after opening on the same date');
+
+const text = z.string().trim().min(1);
+const pair = z.object({ en: text, es: text });
+// A cleared photo or crop may arrive from the editor as an empty string.
+const blank = (value: unknown) => value === '' || value === null ? undefined : value;
+
+// Each dish is one menu card. A photo is optional; without one the card is a solid color.
+export const menuItems = z.object({
+  items: z.array(z.object({
+    group: z.enum(['classics', 'birria', 'drinks']),
+    name: pair, description: pair, price: menuPrice,
+    photo: z.preprocess(blank, photoPath.optional()),
+    photoFocus: z.preprocess(blank, z.enum(['top', 'center', 'bottom']).default('center')),
+  })).min(1),
+});

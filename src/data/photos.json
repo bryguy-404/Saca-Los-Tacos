@@ -30,21 +30,5 @@
       "altEn": "A birria grilled cheese dipping into a cup of consomé",
       "altEs": "Sándwich de queso y birria en un vaso de consomé"
     }
-  ],
-  "menu": [
-    {
-      "image": "/photos/pollo-tacos.jpg",
-      "captionEn": "Always A Good Taco Idea.",
-      "captionEs": "Siempre Es Buen Día Para Tacos.",
-      "altEn": "Pollo adobado tacos with onions, cilantro and lime",
-      "altEs": "Tacos de pollo adobado con cebolla, cilantro y limón"
-    },
-    {
-      "image": "/photos/agua-fresca.webp",
-      "captionEn": "And Something To Sip.",
-      "captionEs": "Y Algo Para Tomar.",
-      "altEn": "A chilled agua fresca with a seasoned rim",
-      "altEs": "Un vaso de agua fresca con el borde escarchado"
-    }
   ]
 }

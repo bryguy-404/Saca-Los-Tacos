@@ -115,7 +115,7 @@ content:
       - name: items
         type: object
         label: Menu items
-        description: Tap a dish to edit it. To add one, tap Add item and open the new numbered row.
+        description: Each dish is one card on the menu. Tap a dish to edit it. To add one, tap Add item and open the new numbered row. Cards appear in this order.
         list:
           min: 1
           collapsible:
@@ -152,6 +152,21 @@ content:
                 - { value: classics, label: Tacos & More }
                 - { value: birria, label: Birria }
                 - { value: drinks, label: Drinks }
+          - name: photo
+            label: Card photo (optional)
+            type: image
+            options: { media: food }
+            description: Dishes with a photo get a photo card. Without one, the card shows the name on a solid color. Tap the trash icon on the thumbnail to remove the photo.
+          - name: photoFocus
+            label: Part of the photo to show
+            type: select
+            default: center
+            description: The card crops tall photos. Choose where the food sits in the picture.
+            options:
+              values:
+                - { value: top, label: Top }
+                - { value: center, label: Middle }
+                - { value: bottom, label: Bottom }
 
   - name: photos
     label: Photos
@@ -174,11 +189,3 @@ content:
           min: 1
           max: 1
           collapsible: { collapsed: true, summary: '{captionEn}' }
-      - name: menu
-        label: Menu photos
-        component: foodPhoto
-        description: These photos are separate from the slideshow, even when they use the same file.
-        list:
-          min: 2
-          max: 2
-          collapsible: { collapsed: true, summary: '{index}. {captionEn}' }
