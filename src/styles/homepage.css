@@ -34,6 +34,8 @@ main { overflow-x:clip; }
 .hero-hours.sold-out { color:var(--paper); background:var(--chile); padding:4px 12px; text-decoration:none; }
 .hero-hours.sold-out svg { color:inherit; }
 .hero-stack .photo-caption span { display:block; }
+.photo-caption, .photo-tab, .menu-photos figcaption { overflow-wrap:anywhere; }
+.photo-tab { max-width:calc(100% - 10px); }
 .hero-stack .photo-caption { padding-right:2.2rem; }
 .hero-stack .hero-sticker { bottom:55px; }
 

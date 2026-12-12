@@ -1,0 +1,50 @@
+{
+  "slideshow": [
+    {
+      "image": "/photos/griddle.jpg",
+      "captionEn": "Quesabirrias On The Griddle",
+      "captionEs": "Quesabirrias Al Comal",
+      "altEn": "Golden quesabirrias with melted cheese, onion and cilantro on the griddle",
+      "altEs": "Quesabirrias doradas con queso derretido, cebolla y cilantro en el comal"
+    },
+    {
+      "image": "/photos/pollo-tacos.jpg",
+      "captionEn": "Pollo Adobado Tacos",
+      "captionEs": "Tacos De Pollo Adobado",
+      "altEn": "Pollo adobado tacos with onions, cilantro and lime",
+      "altEs": "Tacos de pollo adobado con cebolla, cilantro y limón"
+    },
+    {
+      "image": "/photos/agua-fresca.webp",
+      "captionEn": "Something Good To Sip",
+      "captionEs": "Agua Fresca Bien Fría",
+      "altEn": "A chilled agua fresca with a seasoned rim",
+      "altEs": "Un vaso de agua fresca con el borde escarchado"
+    }
+  ],
+  "feature": [
+    {
+      "image": "/photos/grilled-cheese.webp",
+      "captionEn": "Made For The Dip",
+      "captionEs": "Al Consomé",
+      "altEn": "A birria grilled cheese dipping into a cup of consomé",
+      "altEs": "Sándwich de queso y birria en un vaso de consomé"
+    }
+  ],
+  "menu": [
+    {
+      "image": "/photos/pollo-tacos.jpg",
+      "captionEn": "Always A Good Taco Idea.",
+      "captionEs": "Siempre Es Buen Día Para Tacos.",
+      "altEn": "Pollo adobado tacos with onions, cilantro and lime",
+      "altEs": "Tacos de pollo adobado con cebolla, cilantro y limón"
+    },
+    {
+      "image": "/photos/agua-fresca.webp",
+      "captionEn": "And Something To Sip.",
+      "captionEs": "Y Algo Para Tomar.",
+      "altEn": "A chilled agua fresca with a seasoned rim",
+      "altEs": "Un vaso de agua fresca con el borde escarchado"
+    }
+  ]
+}

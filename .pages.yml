@@ -1,3 +1,33 @@
+media:
+  - name: food
+    label: Photo library
+    input: src/assets/photos
+    output: /photos
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 12MB
+    rename: random
+
+components:
+  foodPhoto:
+    type: object
+    required: true
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+        options: { media: food }
+        description: Choose a library photo or upload a JPG, PNG or WebP up to 12 MB. Uploads are public. Keep the food near the center.
+      - { name: captionEn, label: Caption in English, type: string, required: true, options: { maxlength: 36 } }
+      - { name: captionEs, label: Texto en español, type: string, required: true, options: { maxlength: 36 } }
+      - name: altEn
+        label: Photo description in English
+        type: string
+        required: true
+        description: Briefly describe the food for someone who cannot see the photo.
+        options: { maxlength: 180 }
+      - { name: altEs, label: Descripción de la foto en español, type: string, required: true, options: { maxlength: 180 } }
+
 content:
   - name: service
     label: Trailer & hours
@@ -122,3 +152,33 @@ content:
                 - { value: classics, label: Tacos & More }
                 - { value: birria, label: Birria }
                 - { value: drinks, label: Drinks }
+
+  - name: photos
+    label: Photos
+    type: file
+    path: src/data/photos.json
+    operations: false
+    fields:
+      - name: slideshow
+        label: Homepage slideshow
+        component: foodPhoto
+        description: Tap a photo to change it. The first photo opens the slideshow. Update both captions and descriptions before saving.
+        list:
+          min: 3
+          max: 3
+          collapsible: { collapsed: true, summary: '{index}. {captionEn}' }
+      - name: feature
+        label: Birria feature
+        component: foodPhoto
+        list:
+          min: 1
+          max: 1
+          collapsible: { collapsed: true, summary: '{captionEn}' }
+      - name: menu
+        label: Menu photos
+        component: foodPhoto
+        description: These photos are separate from the slideshow, even when they use the same file.
+        list:
+          min: 2
+          max: 2
+          collapsible: { collapsed: true, summary: '{index}. {captionEn}' }

@@ -6,15 +6,16 @@ const read = path => readFileSync(path, 'utf8');
 const types = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
 const assets = {};
 function page(file) {
+  // Embed just the largest version of each photo, not all responsive candidates.
   const html = read(join('dist', file))
+    .replace(/<img [^>]+>/g, img => img.replace(/ (?:srcset|sizes)="[^"]*"/g, ''))
     .replace(/<link rel="stylesheet" href="(\/_astro\/[^"]+)">/g, (_, path) => '<style>' + read('dist' + path) + '</style>')
     .replace(/<script type="module" src="(\/_astro\/[^"]+)"><\/script>/g, (_, path) =>
       '<script type="module">' + read('dist' + path) + '</script>');
-  if (html.includes('/_astro/')) throw new Error('Unexpected external asset in the offline preview.');
-  for (const [path] of html.matchAll(/\/(?:fonts|images)\/[\w.-]+/g)) {
+  for (const [path] of html.matchAll(/\/(?:fonts|images|_astro)\/[^"'()<>\s]+/g)) {
     const type = types[extname(path)];
     if (!type) throw new Error('Unknown asset type for ' + path);
-    assets[path] ??= 'data:' + type + ';base64,' + readFileSync('dist' + path).toString('base64');
+    assets[path] ??= 'data:' + type + ';base64,' + readFileSync('dist' + decodeURIComponent(path)).toString('base64');
   }
   return html;
 }
