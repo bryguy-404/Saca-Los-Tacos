@@ -17,9 +17,9 @@ components:
         type: image
         required: true
         options: { media: food }
-        description: Choose a library photo or upload a JPG, PNG or WebP up to 12 MB. Uploads are public. Keep the food near the center.
+        description: Tap the trash icon on the thumbnail to clear this selection. Tap Select or Upload. Use a public JPG, PNG or WebP up to 12 MB with the food near the center.
       - { name: captionEn, label: Caption in English, type: string, required: true, options: { maxlength: 36 } }
-      - { name: captionEs, label: Texto en español, type: string, required: true, options: { maxlength: 36 } }
+      - { name: captionEs, label: Pie de foto en español, type: string, required: true, options: { maxlength: 36 } }
       - name: altEn
         label: Photo description in English
         type: string
