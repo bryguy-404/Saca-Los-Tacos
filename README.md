@@ -36,9 +36,9 @@ For a separate Direct Upload project, `npm run package:cloudflare` rebuilds the 
 ## Where To Edit
 
 - `src/components/Home.astro` and `src/components/Catering.astro` hold the shared markup. The two files under `src/pages/` select the language.
-- `src/data/menu.json` holds both translations per item. Set one numeric `price` in dollars for both languages once confirmed. Until every item has a price the menu includes a call link.
-- `src/data/service.json` holds the location and dated service shifts. Each shift has one Goshen date (`YYYY-MM-DD`), `opens` and `closes` in 24-hour time (`HH:mm`), and a `soldOut` flag. A special uses `special.en`, `special.es` and an optional numeric `specialPrice`. Keep one entry per date with a same-day closing time.
-- `src/lib/content.ts` validates the files at build time and stores the contact information. `src/lib/schedule.ts` and `src/scripts/service.ts` handle time and availability. `src/lib/inquiry.ts` and `src/scripts/catering.ts` prepare the email draft.
+- `src/data/menu.json` holds both translations per item. Enter a single price in dollars, with up to two decimal places, for both languages. Until every item has a price the menu includes a call link.
+- `src/data/service.json` holds the location and dated service shifts. For each Goshen date, enter opening and closing times such as `5` or `5:15`. Choose AM or PM for each time. Use one entry per date with a same-day closing time. Enter both names for a special or leave the names and price empty. Marking a date sold out hides its offer and updates both languages.
+- `src/lib/content.ts` and `src/lib/editor.ts` validate and normalize the data at build time. The editor stores the AM/PM choices in `opensPeriod` and `closesPeriod`. `src/lib/schedule.ts` and `src/scripts/service.ts` handle time and availability. `src/lib/inquiry.ts` and `src/scripts/catering.ts` prepare the email draft.
 - `src/styles/` holds the shared styles, motion and bilingual layout. `src/scripts/hero-motion.ts` manages the photo deck. `src/scripts/homepage.ts` handles navigation, filters, language changes and reveals.
 - `public/` contains the original photos, fonts, Cloudflare response headers and robots file.
 - `.pages.yml` defines the menu and service fields for [Pages CMS](https://pagescms.org/docs/). Dish descriptions and specials have separate English and Spanish wording. A single price, location, schedule and sold-out status serve both languages.

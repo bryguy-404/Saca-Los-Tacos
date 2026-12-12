@@ -1,25 +1,18 @@
-i18n:
-  default: en
-  locales:
-    - { code: en, label: English }
-    - { code: es, label: Español }
-
 content:
   - name: service
     label: Trailer & hours
     type: file
     path: src/data/service.json
-    i18n:
-      scheme: fields
+    operations: false
     fields:
       - name: shifts
         label: Service dates
-        description: One entry per day in Goshen time. Past dates drop off the site automatically.
+        description: Tap Add item, then open the new date. Use one entry per day in Goshen time. Closing must be later on the same day. Old dates disappear automatically.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: '{date} · {opens} – {closes}'
+            summary: '{date} · {opens} {opensPeriod} – {closes} {closesPeriod}'
         fields:
           - name: date
             label: Service date
@@ -30,54 +23,96 @@ content:
             label: Sold out for this date
             type: boolean
             default: false
+            description: Hides this date’s special and shows Sold out / Agotado.
           - name: opens
             label: Opening time
             type: string
             required: true
-            description: '24-hour time. For 5 PM enter 17:00.'
-            pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+            description: Enter 5 or 5:15 and choose AM or PM below.
+            pattern:
+              regex: '^(?:0?[1-9]|1[0-2])(?::[0-5][0-9])?$'
+              message: Enter a time from 1 to 12, such as 5 or 5:15.
+          - name: opensPeriod
+            label: Opens AM or PM
+            type: select
+            required: true
+            default: PM
+            options: { values: [AM, PM] }
           - name: closes
             label: Closing time
             type: string
             required: true
-            description: '24-hour time. For 9 PM enter 21:00.'
-            pattern: '^([01]\d|2[0-3]):[0-5]\d$'
+            description: Enter 9 or 9:30 and choose AM or PM below.
+            pattern:
+              regex: '^(?:0?[1-9]|1[0-2])(?::[0-5][0-9])?$'
+              message: Enter a time from 1 to 12, such as 9 or 9:30.
+          - name: closesPeriod
+            label: Closes AM or PM
+            type: select
+            required: true
+            default: PM
+            options: { values: [AM, PM] }
           - name: special
-            label: Special for this date
-            type: string
-            localized: true
-            description: Add English and Spanish wording, or leave both empty.
+            label: Special (optional)
+            type: object
+            description: Fill in both languages or leave both blank.
+            fields:
+              - { name: en, label: Special in English, type: string }
+              - { name: es, label: Especial en español, type: string }
           - name: specialPrice
-            label: Special price in US dollars
-            type: number
-            options: { min: 0 }
+            label: Special price ($)
+            type: string
+            description: One price for both languages. Leave blank if there is no special.
+            pattern:
+              regex: '^(?:\$?\d+(?:\.\d{1,2})?)?$'
+              message: Enter a price such as 7.50.
       - { name: street, label: Street address, type: string, required: true }
       - { name: cityState, label: City and state, type: string, required: true }
-      - { name: zip, label: ZIP code, type: string, required: true, pattern: '^\d{5}$' }
+      - name: zip
+        label: ZIP code
+        type: string
+        required: true
+        pattern:
+          regex: '^\d{5}$'
+          message: Enter a five-digit ZIP code.
 
   - name: menu
     label: Menu & prices
     type: file
     path: src/data/menu.json
-    i18n:
-      scheme: fields
+    operations: false
     fields:
       - name: items
         type: object
         label: Menu items
+        description: Tap a dish to edit it. To add one, tap Add item and open the new numbered row.
         list:
           min: 1
           collapsible:
             collapsed: true
-            summary: '{name}'
+            summary: '{index}. {name.en}'
         fields:
-          - { name: name, label: Dish name, type: string, localized: true, required: true }
-          - { name: description, label: Description, type: text, localized: true, required: true }
+          - name: name
+            label: Dish name
+            type: object
+            required: true
+            fields:
+              - { name: en, label: Name in English, type: string, required: true }
+              - { name: es, label: Nombre en español, type: string, required: true }
+          - name: description
+            label: Description
+            type: object
+            required: true
+            fields:
+              - { name: en, label: Description in English, type: text, required: true }
+              - { name: es, label: Descripción en español, type: text, required: true }
           - name: price
-            label: Price in US dollars
-            type: number
+            label: Price ($)
+            type: string
             description: One price for both languages. Leave blank if unconfirmed.
-            options: { min: 0 }
+            pattern:
+              regex: '^(?:\$?\d+(?:\.\d{1,2})?)?$'
+              message: Enter a price such as 7.50.
           - name: group
             label: Menu category
             type: select
