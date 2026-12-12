@@ -181,8 +181,13 @@ const missingPrices = menu.some(item => item.price == null);
     <footer>
       <a class="footer-brand" href="#">Saca Los Tacos</a>
       <span>Goshen, Indiana · {t('Est. 2020', 'Desde 2020')}</span>
-      <a href={facebook} target="_blank" rel="noopener noreferrer">{t('Find Us On Facebook', 'Síguenos En Facebook')}</a>
-      <small>{t('Homepage Concept · Prepared For Saca Los Tacos', 'Propuesta De Página · Para Saca Los Tacos')}</small>
+      <a class="footer-facebook" href={facebook} target="_blank" rel="noopener noreferrer" aria-label={t('Saca Los Tacos on Facebook', 'Saca Los Tacos en Facebook')}>
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0a12 12 0 0 0-1.88 23.85v-8.38H7.08V12h3.04V9.36c0-3.01 1.8-4.68 4.54-4.68 1.31 0 2.69.24 2.69.24v2.95h-1.52c-1.49 0-1.95.93-1.95 1.88V12h3.32l-.53 3.47h-2.79v8.38A12 12 0 0 0 12 0Z"/>
+        </svg>
+        <span>Facebook</span>
+      </a>
+      <small>{t('Designed by', 'Diseñado por')} <a href="https://bryandevelops.com/" target="_blank" rel="noopener">Bryan Develops</a></small>
     </footer>
     <script>
       import '../scripts/homepage';
